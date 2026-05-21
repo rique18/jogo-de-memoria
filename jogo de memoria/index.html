@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória Automotive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <header class="painel-jogo">
+        <h1>Lendas sobre Rodas - Jogo da Memória</h1>
+        <div class="status">
+            <span>Movimentos: <strong id="movimentos">0</strong></span>
+            <span>Tempo: <strong id="tempo">00:00</strong></span>
+        </div>
+        <button id="btn-reiniciar">Reiniciar</button>
+    </header>
+
+    <main class="tabuleiro">
+        
+        <!-- Exemplo de UMA carta (vamos repetir isso para as outras) -->
+        <!-- O atributo 'data-marca' vai ajudar o JavaScript a checar se os pares são iguais -->
+        <div class="carta.virada" data-marca="porsche">
+            <img class="face-frente" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=150" alt="Porsche Logo">
+            <img class="face-verso" src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=150" alt="Verso da Carta">
+        </div>
+
+        <div class="carta" data-marca="porsche">
+            <img class="face-frente" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=150" alt="Porsche Logo">
+            <img class="face-verso" src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=150" alt="Verso da Carta">
+        </div>
+
+        <!-- NOTA: No JavaScript nós vamos aprender a criar essas cartas automaticamente -->
+        <!-- para não precisar ficar copiando e colando código no HTML! -->
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

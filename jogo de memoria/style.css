@@ -1,0 +1,101 @@
+/* Configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121214; /* Fundo grafite escuro */
+    color: #e1e1e6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Painel de Pontuação (Topo) */
+.painel-jogo {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    background: #202024;
+    padding: 15px 25px;
+    border-radius: 8px;
+    border: 1px solid #323238;
+}
+/* Configuração comum para as duas faces da carta */
+.face-frente, .face-verso {
+    width: 100%;
+    height: 100%;
+    position: absolute; /* Empilha uma em cima da outra */
+    border-radius: 8px;
+    object-fit: cover; 
+    gap: 25pxpx;
+    border: 2px solid #29292e;
+    
+    /* A PROPRIEDADE DEVE FICAR AQUI: */
+    backface-visibility: hidden; 
+}
+
+.face-frente {
+    background-color: #ffffff;
+    transform: rotateY(180deg);
+    z-index: 2; /* Garante que a frente fique por cima quando virada */
+}
+.face-verso {
+    background-color: #29292e;
+    z-index: 1; /* O verso fica na camada de baixo */
+}
+/* Tem que ser .carta.virada (tudo junto e com os pontos) */
+.carta.virada {
+    transform: rotateY(180deg);
+}
+
+.status strong {
+    color: #00b37e; /* Verde destaque para os números */
+}
+
+#btn-reiniciar {
+    background-color: #00b37e;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+#btn-reiniciar:hover {
+    background-color: #00875f;
+}
+
+/* O Tabuleiro (Grid) */
+/* O Tabuleiro (Grid) */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(4, 120px); 
+    grid-auto-rows: 160px;                  
+    
+    /* O SEGREDO ESTÁ AQUI: */
+    gap: 30px;               /* Aumenta o espaço físico ENTRE as cartas */
+    justify-content: center; /* Centraliza o bloco todo na tela */
+    align-content: center;   /* Centraliza verticalmente se precisar */
+    
+    width: 100%;
+    margin: 30px auto;       /* Dá um espaço bom entre o topo (placar) e o jogo */
+}
+
+/* Garante que a carta preencha exatamente o tamanho definido pelo tabuleiro */
+.carta {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
